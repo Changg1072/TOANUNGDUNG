@@ -1,0 +1,104 @@
+THUẬT TOÁN GRAHAM SCAN:
+
+Đầu vào: Tập hợp P gồm n điểm trên mặt phẳng tọa độ (n >= 3).
+Đầu ra: Tập hợp Stack chứa các đỉnh của bao lồi.
+
+Bước 1: Tìm điểm neo (pivot)
+    - Trong tập P, tìm điểm có tung độ (y) nhỏ nhất. 
+    - Nếu có nhiều điểm cùng tung độ nhỏ nhất, chọn điểm có hoành độ (x) nhỏ nhất.
+    - Gọi điểm này là P[0]. Đổi chỗ điểm này lên vị trí đầu tiên của mảng.
+
+Bước 2: Sắp xếp góc cực
+    - Sắp xếp các điểm còn lại (từ P[1] đến P[n-1]) theo góc cực tạo bởi tia P[0]x và P[0]P[i].
+    - (Dùng hàm tích có hướng CrossProduct để so sánh góc. Nếu 3 điểm thẳng hàng, ưu tiên điểm có khoảng cách xa P[0] hơn).
+
+Bước 3: Khởi tạo ngăn xếp (Stack)
+    - Đẩy 3 điểm đầu tiên P[0], P[1], P[2] vào Stack.
+
+Bước 4: Quét các điểm còn lại
+    - Duyệt vòng lặp i từ 3 đến n-1:
+        + Trong khi (Stack có nhiều hơn 1 phần tử VÀ 3 điểm: [Áp chót Stack, Đỉnh Stack, P[i]] KHÔNG rẽ trái):
+            * Lấy phần tử ở Đỉnh Stack ra khỏi Stack (Pop).
+        + Đẩy điểm P[i] vào Stack (Push).
+
+Bước 5: Trả về Stack chứa các đỉnh của bao lồi.
+
+THUẬT TOÁN JARVIS MARCH (GÓI QUÀ):
+
+Đầu vào: Tập hợp P gồm n điểm trên mặt phẳng tọa độ (n >= 3).
+Đầu ra: Danh sách các đỉnh tạo thành bao lồi.
+
+Bước 1: Tìm điểm xuất phát
+    - Tìm điểm có hoành độ (x) nhỏ nhất trong tập P. Nếu có nhiều điểm cùng hoành độ, chọn điểm có tung độ (y) nhỏ nhất để làm mốc.
+    - Đặt điểm này là điểm bắt đầu `l`. Đưa `l` vào danh sách bao lồi.
+
+Bước 2: Tìm các điểm tiếp theo (Gói quà)
+    - Đặt `p` = `l`. Bắt đầu vòng lặp để tìm điểm tiếp theo `q`.
+    - Giả sử `q` là điểm kế tiếp trong mảng (q = (p + 1) % n).
+    - Duyệt qua tất cả các điểm `i` trong tập P:
+        + Nếu điểm `i` nằm bên TRÁI đường thẳng nối từ `p` đến `q` (Tích có hướng CrossProduct(p, i, q) > 0), thì cập nhật `q = i`.
+    - Sau khi duyệt hết, `q` chính là điểm xa nhất về phía ngoài cùng bên phải so với `p`. Đưa `q` vào danh sách bao lồi.
+
+Bước 3: Lặp lại và kết thúc
+    - Cập nhật `p = q`.
+    - Lặp lại Bước 2 cho đến khi điểm `p` quay trở lại trùng với điểm xuất phát `l`.
+    - Kết thúc thuật toán, trả về danh sách bao lồi.
+
+THUẬT TOÁN MONOTONE CHAIN (CHUỖI ĐƠN ĐIỆU):
+
+Đầu vào: Tập hợp P gồm n điểm trên mặt phẳng (n >= 3).
+Đầu ra: Danh sách các đỉnh tạo thành bao lồi.
+
+Bước 1: Sắp xếp
+    - Sắp xếp tất cả các điểm trong tập P tăng dần theo hoành độ (x). 
+    - Nếu hai điểm có cùng hoành độ, điểm nào có tung độ (y) nhỏ hơn sẽ đứng trước.
+
+Bước 2: Xây dựng nửa bao lồi dưới (Lower Hull)
+    - Khởi tạo một danh sách L rỗng.
+    - Duyệt lần lượt các điểm từ trái sang phải:
+        + Trong khi L có ít nhất 2 điểm VÀ 3 điểm cuối cùng (2 điểm ở đuôi L và điểm đang xét) tạo thành một góc "rẽ phải" hoặc thẳng hàng (Tích có hướng <= 0):
+            * Xóa điểm cuối cùng khỏi L.
+        + Thêm điểm đang xét vào L.
+
+Bước 3: Xây dựng nửa bao lồi trên (Upper Hull)
+    - Khởi tạo một danh sách U rỗng.
+    - Duyệt lần lượt các điểm ngược lại từ phải sang trái:
+        + Trong khi U có ít nhất 2 điểm VÀ 3 điểm cuối cùng không tạo thành góc "rẽ trái":
+            * Xóa điểm cuối cùng khỏi U.
+        + Thêm điểm đang xét vào U.
+
+Bước 4: Gộp kết quả
+    - Loại bỏ điểm cuối của nửa dưới L (vì nó trùng với điểm đầu của nửa trên U).
+    - Loại bỏ điểm cuối của nửa trên U (vì nó trùng với điểm đầu của nửa dưới L).
+    - Nối danh sách U vào sau danh sách L. Kết quả thu được là toàn bộ đa giác bao lồi.
+
+THUẬT TOÁN CHIA ĐỂ TRỊ (DIVIDE AND CONQUER):
+
+Đầu vào: Tập hợp P gồm n điểm trên mặt phẳng.
+Đầu ra: Danh sách các đỉnh tạo thành bao lồi.
+
+Bước 1: Tiền xử lý
+    - Sắp xếp tất cả các điểm trong tập P tăng dần theo hoành độ (x). Nếu x bằng nhau thì sắp xếp theo tung độ (y).
+
+Bước 2: Phân chia (Divide)
+    - Gọi hàm đệ quy DivideAndConquerHull(P):
+    - Nếu kích thước tập P <= 5 (điều kiện dừng): Gọi hàm MergeHulls(P) để tìm trực tiếp bao lồi của tập nhỏ này và trả về.
+    - Nếu P lớn hơn, chia P thành 2 nửa: Left_P (nửa trái) và Right_P (nửa phải).
+    - Gọi đệ quy:
+        + Left_Hull = DivideAndConquerHull(Left_P)
+        + Right_Hull = DivideAndConquerHull(Right_P)
+
+Bước 3: Gộp (Conquer / Merge)
+    - Đưa 2 bao lồi con Left_Hull và Right_Hull vào hàm MergeHulls để gộp lại.
+    - Trong hàm MergeHulls:
+        + Trộn tất cả các đỉnh của 2 bao lồi con thành một mảng chung.
+        + Sắp xếp lại mảng chung theo tọa độ x.
+        + Duyệt từ trái sang phải để xây dựng nửa bao lồi dưới (loại bỏ các góc rẽ phải).
+        + Duyệt từ phải sang trái để xây dựng nửa bao lồi trên (loại bỏ các góc rẽ phải).
+        + Ghép nửa trên và nửa dưới lại với nhau thành bao lồi hoàn chỉnh.
+    
+Bước 4: Trả về bao lồi cuối cùng sau khi gộp xong toàn bộ.
+
+Viết hàm xác định bao lồi và tính diện tích bao lồi tìm được 
+Cho mười điểm trong không gian Oxy như sau:
+(2, 5); (3,7); (4,3); (2,9); (6,12); (7,16); (8,3); (9,8); (10,7); (11,12)

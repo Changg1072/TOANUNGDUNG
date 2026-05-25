@@ -1,0 +1,12 @@
+đề 1
+Cho lịch sử ăn uống các buổi sáng theo trật tự như 
+data = ['Banh my', 'Pho', 'Bun', 'Pizza', 'Banh my', 'Pho', 'Bun', 'Pizza', 'Pizza', 'Banh my', 'Banh my', 'Pho', 'Pho', 'Pho', 'Bun', 'Pho'] 
+và biết việc ăn sáng hôm nay chỉ phụ thuộc vào việc ăn sáng hôm qua mà không phụ thuộc vào việc ăn sáng trước đó:
+
+a, Viết hàm xây dựng ma trận trạng thái P
+b, Hãy tính xác suất để hôm nay ăn 'Banh my' biết hôm qua đã ăn 'Pho'
+
+Các đề kiểu: Mở file MarkovGraph để vẽ đồ thị
+a,Vẽ đồ thị biểu diễn chuỗi Markov tương ứng đã cho
+
+b,Giả sử rằng hệ thống bắt đầu học ở trạng thái 3. Tính xác suất hệ thống làm việc ở trạng thái 1 sau 1, 2 và 3 bước thời gian vận hành

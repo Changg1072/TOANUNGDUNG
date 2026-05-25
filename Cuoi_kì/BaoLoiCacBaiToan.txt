@@ -1,0 +1,5 @@
+Xác định bao lồi và cạnh nhỏ nhất của đa giác lồi vừa tìm được (b - bao lồi đề 4)
+Xác định số lượng các điểm nằm bên trong bao lồi và liệt kê chúng ( c - bao lồi đề 4)
+Viết hàm xác định bao lồi và tính diện tích bao lồi tìm được (b - bao lồi đề 3)
+Viết hàm xác định bao lồi và cạnh nhỏ nhất của đa giác lồi vừa tìm được (b - bao lồi đề 2)
+Xác định số lượng các điểm nằm bên trong bao lồi và liệt kê chúng 

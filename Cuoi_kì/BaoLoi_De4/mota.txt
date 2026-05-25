@@ -1,0 +1,7 @@
+Cho mười lăm điểm trong không gian Oxy như sau: {3,5}, {6,8},{9,10}, {11,2},{4,9},{7,8},{9,9},{10,3},{11,15},{34,5},{32,1},{25,10},{18,8},{7,18},{10,14}.
+
+
+a, (1.0 điểm) Mô tả thuật toán xác định bao lồi của tập điểm đã cho
+câu a. giống bao lồi đề 2
+Xác định bao lồi và cạnh nhỏ nhất của đa giác lồi vừa tìm được
+Xác định số lượng các điểm nằm bên trong bao lồi và liệt kê chúng

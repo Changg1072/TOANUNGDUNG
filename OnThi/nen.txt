@@ -1,0 +1,57 @@
+{
+  "background.enabled": true,
+  "background.editor": {
+    "useFront": false,
+    "style": {
+      "background-position": "100% 100%",
+      "background-size": "cover",
+      "opacity": 0.4
+    },
+    "styles": [{}, {}, {}],
+    "images": [], // CHỖ NÀY: Hãy để mảng trống để nó không chồng lên nữa
+    "interval": 0,
+    "random": false
+  },
+  "background.fullscreen": {
+    "images": [
+      "file:///C:/Users/ASUS/Downloads/4a222e33386c86d3dad666d3c34e2a62.jpg"
+    ],
+    "opacity": 0.4, 
+    "size": "cover",
+    "position": "center",
+    "interval": 0,
+    "random": false
+  },
+  "workbench.colorTheme": "Visual Studio Light", // Có vẻ bạn vừa đổi sang theme này
+  "mssql.connectionGroups": [
+    {
+      "name": "ROOT",
+      "id": "ROOT"
+    }
+  ]
+}
+
+
+
+{
+  "background.fullscreen": {
+    // `images` supports online and local images, as well as folders.
+    "images": [
+      "file:///C:/Users/ASUS/Downloads/4a222e33386c86d3dad666d3c34e2a62.jpg"
+    ],
+    "opacity": 0.1,
+    "size": "cover",
+    "position": "center",
+    "interval": 0,
+    "random": false
+  },
+  // `sidebar` and `panel` have the same config as `fullscreen`
+  "background.sidebar": {},
+  "background.panel": {}
+}
+
+
+
+{
+  "background.enabled": false
+}

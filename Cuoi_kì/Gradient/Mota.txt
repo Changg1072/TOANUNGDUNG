@@ -1,0 +1,29 @@
+Đề 4:
+Trình bày thuật toán tối ưu hàm số đã cho sử dụng phương pháp gradient descent 
+với momentum, biết rằng tham số học (learning rate) , hệ số động lượng là alpha.
+
+Viết chương trình (có dùng hàm) tính giá trị bé nhất của f(x) sử dụng phương pháp gradient descent 
+với momentum với số bước lặp N và sai số e.
+
+Đề 1: 
+
+Trình bày thuật toán Gradient Descent with Momentum để tối ưu hàm f(y, z)
+Mã giả
+Giải thích khả năng hội tụ Gradient Descent with Momentum
+Phương pháp Gradient Descent (GD) truyền thống chỉ dựa vào đạo hàm tại thời điểm hiện tại nên thường gặp khó khăn ở những hàm phức tạp.
+Khi thêm thành phần Momentum (động lượng/quán tính), 
+khả năng hội tụ được cải thiện vượt trội nhờ các lý do sau:
+1, Giảm thiểu dao động (Zig-zag) ở các thung lũng hẹp: Đối với các hàm số có độ dốc không đều (chiều thì dốc đứng, chiều thì thoai thoải),
+GD thường bị dao động qua lại giữa 2 vách của thung lũng làm chậm quá trình tối ưu
+Momentum sử dụng trung bình có trọng số của các gradient trong quá khứ,
+giúp triệt tiêu các hướng dao động trái dấu và tập trung di chuyển nhanh theo hướng chính đi xuống đáy.
+2, Tăng tốc ở những vùng bằng phẳng: Nếu gradient liên tục hướng về cùng một phía trong nhiều bước liên tiếp
+, vận tốc (velocity) sẽ được cộng dồn (nhờ hệ số $\alpha$). 
+Điều này giúp thuật toán sải những bước dài hơn, tăng tốc độ hội tụ nhanh hơn nhiều so với GD thông thường.
+3, Vượt qua cực tiểu cục bộ (Local Minima) và điểm yên ngựa (Saddle Points): Hàm số thực tế thường có nhiều chỗ lõm rỗng.
+Nhờ có "đà" từ các bước trước, Momentum có thể giúp điểm cập nhật lăn qua được những vùng có gradient xấp xỉ 0 (như các hố cạn hoặc điểm yên ngựa)
+để đi tìm cực tiểu toàn cục (Global Minimum) sâu hơn, tránh bị kẹt lại như thuật toán GD cơ bản.
+4, Ổn định với hàm rẽ nhánh: Đặc biệt với hàm $f(y, z)$ của đề bài là hàm rẽ nhánh (piecewise) tại $z=0$,
+đạo hàm tại lân cận điểm giao có thể bị thay đổi đột ngột. Quán tính của Momentum giúp quỹ đạo cập nhật mượt mà hơn, không bị bẻ lái quá gắt khi đi qua ranh giới rẽ nhánh.
+
+Viết hàm tính giá trị nhỏ nhất của f(y,z) sử dụng thuật toán Gradient Descent with Momentum
